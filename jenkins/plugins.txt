@@ -1,0 +1,12 @@
+workflow-aggregator
+git
+github
+docker-workflow
+docker-plugin
+junit
+configuration-as-code
+pipeline-graph-view
+job-dsl
+credentials-binding
+timestamper
+ws-cleanup

@@ -1,3 +1,5 @@
-# Entrega 2. Un pipeline en Jenkins y en GitHub Actions
+# Entrega 2. Jenkins como gestor de operaciones
 
-La guía del 17 de noviembre pide el ejercicio de inventario. El repositorio es https://github.com/DomVes/inventario-ci y el documento para la plataforma es [Entrega2_Jenkins_caracteristicas.pdf](Entrega2_Jenkins_caracteristicas.pdf).
+El documento que se sube en la plataforma es [Entrega2_Jenkins_caracteristicas.pdf](Entrega2_Jenkins_caracteristicas.pdf). Describe las características para implementar Jenkins sobre los dos contenedores de la entrega 1 y sigue la guía institucional APA 7.
+
+Jenkins se levanta con `docker compose -f docker-compose.jenkins.yml up -d --build`. El pipeline está en el `Jenkinsfile` de la raíz. El disparo es automático por Poll SCM sobre https://github.com/DomVes/calculadora-ci.

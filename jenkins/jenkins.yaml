@@ -1,0 +1,53 @@
+# Configuration as Code: Jenkins listo para la Entrega 2, sin asistente.
+jenkins:
+  systemMessage: "Jenkins de Calculadora CI (Entrega 2). Gestor de operaciones de la calculadora y la bitácora."
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  crumbIssuer:
+    standard:
+      excludeClientIPFromCrumb: true
+
+unclassified:
+  location:
+    url: "http://localhost:8081/"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - string:
+              scope: GLOBAL
+              id: "bitacora-token"
+              description: "Token de la bitácora. No se versiona."
+              secret: "${BITACORA_TOKEN}"
+
+jobs:
+  - script: |
+      pipelineJob('calculadora-ci') {
+        description('Pipeline de la Entrega 2: prueba, construye los dos contenedores de la Entrega 1 y comprueba la comunicación.')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/DomVes/calculadora-ci.git')
+                }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(false)
+          }
+        }
+        triggers {
+          scm('H/2 * * * *')
+        }
+      }

@@ -39,7 +39,15 @@ El detalle está en [docs/entrega-1.md](docs/entrega-1.md). El PDF para subir en
 
 ## Segunda entrega: Jenkins
 
-La guía del 17 de noviembre pide el ejercicio de inventario, con Jenkins y GitHub Actions. Ese trabajo está en https://github.com/DomVes/inventario-ci. El PDF para subir, en formato APA, es [docs/Entrega2_Jenkins_caracteristicas.pdf](docs/Entrega2_Jenkins_caracteristicas.pdf).
+Jenkins es el gestor de operaciones de este mismo repositorio: prueba el código, construye los dos contenedores de la primera entrega (`calculadora` y `bitacora`) y comprueba que se comunican por el nombre del servicio. El documento con las características de esa implementación, en formato APA, es [docs/Entrega2_Jenkins_caracteristicas.pdf](docs/Entrega2_Jenkins_caracteristicas.pdf).
+
+```powershell
+Copy-Item .env.example .env
+# Cambia JENKINS_ADMIN_PASSWORD y BITACORA_TOKEN antes de levantar el gestor.
+docker compose -f docker-compose.jenkins.yml up -d --build
+```
+
+La interfaz queda en http://localhost:8081. El usuario está en `.env` y no se versiona. El trabajo `calculadora-ci` toma el `Jenkinsfile` de GitHub y se dispara solo con Poll SCM.
 
 ## Mapa del repositorio
 

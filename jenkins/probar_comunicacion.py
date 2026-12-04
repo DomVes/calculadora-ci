@@ -1,18 +1,21 @@
 """Comprueba que la calculadora guardó y leyó el dato en la bitácora."""
 
 import json
+import os
 import urllib.request
+
+URL = os.environ.get("CALCULADORA_URL", "http://host.docker.internal:5000/operar")
 
 
 def main() -> None:
     datos = json.dumps({"operacion": "sumar", "a": 2, "b": 3}).encode("utf-8")
     peticion = urllib.request.Request(
-        "http://127.0.0.1:5000/operar",
+        URL,
         data=datos,
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(peticion, timeout=10) as respuesta:
+    with urllib.request.urlopen(peticion, timeout=15) as respuesta:
         cuerpo = json.load(respuesta)
     print(json.dumps(cuerpo, ensure_ascii=False, indent=2))
     if cuerpo.get("destino") != "http://bitacora:8080":
