@@ -21,13 +21,15 @@ pipeline {
             steps {
                 sh '''
                     mkdir -p reportes
-                    python -m pip install --quiet pytest
-                    python -m pytest --junitxml=reportes/pruebas.xml
+                    python -m venv .venv
+                    . .venv/bin/activate
+                    pip install --quiet pytest
+                    pytest --junitxml=reportes/pruebas.xml
                 '''
             }
             post {
                 always {
-                    junit 'reportes/pruebas.xml'
+                    junit allowEmptyResults: true, testResults: 'reportes/pruebas.xml'
                 }
             }
         }
