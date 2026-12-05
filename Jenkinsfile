@@ -58,7 +58,7 @@ pipeline {
             steps {
                 sh '''
                     docker compose up -d --wait
-                    python3 jenkins/probar_comunicacion.py
+                    CALCULADORA_URL=http://host.docker.internal:5000/operar python3 jenkins/probar_comunicacion.py
                 '''
             }
         }

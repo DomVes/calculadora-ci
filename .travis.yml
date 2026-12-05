@@ -1,0 +1,23 @@
+# Travis CI: mismas pruebas y los dos contenedores de la Entrega 1.
+os: linux
+dist: jammy
+language: python
+python:
+  - "3.12"
+  - "3.13"
+
+services:
+  - docker
+
+install:
+  - pip install pytest
+
+script:
+  - pytest
+  - cp .env.example .env
+  - docker compose build
+  - docker compose up -d --wait
+  - CALCULADORA_URL=http://127.0.0.1:5000/operar python jenkins/probar_comunicacion.py
+
+after_script:
+  - docker compose down -v || true

@@ -49,6 +49,12 @@ docker compose -f docker-compose.jenkins.yml up -d --build
 
 La interfaz queda en http://localhost:8081. El usuario está en `.env` y no se versiona. El trabajo `calculadora-ci` toma el `Jenkinsfile` de GitHub y se dispara solo con Poll SCM.
 
+## Tercera entrega: plataforma integrada
+
+La última entrega deja el mismo proyecto con contenedores, Jenkins, Travis CI y Codeship Pro. Travis se define en `.travis.yml`: prueba el código, construye las dos imágenes de la entrega 1 y comprueba la comunicación por `http://bitacora:8080`. Codeship Pro se define en `codeship-services.yml` y `codeship-steps.yml` con el mismo flujo. CloudBees dejó de dar soporte a Codeship en enero de 2026; el grupo conserva esos archivos y ejecuta los mismos pasos con Docker.
+
+El documento consolidado (historial, solución de problemas, responsabilidades, opiniones y capturas) es [docs/Entrega3_plataforma_integrada.pdf](docs/Entrega3_plataforma_integrada.pdf).
+
 ## Mapa del repositorio
 
 | Ruta | Rol |
@@ -62,6 +68,10 @@ La interfaz queda en http://localhost:8081. El usuario está en `.env` y no se v
 | `servicios/calculadora/` | Contenedor de la aplicación |
 | `servicios/bitacora/` | Contenedor que guarda y devuelve cada operación |
 | `docker-compose.yml` | Red, puertos, volumen, variables y `depends_on` |
+| `Jenkinsfile` | Pipeline de Jenkins: pruebas, dos imágenes y comunicación |
+| `.travis.yml` | Pipeline de Travis CI sobre los mismos contenedores |
+| `codeship-services.yml` | Servicios de Codeship Pro equivalentes a Compose |
+| `codeship-steps.yml` | Pasos de Codeship Pro: pytest y comunicación |
 | `docs/respuestas-guia.md` | Respuestas de la guía y tabla de ambientes |
 | `docs/entrega-1.md` | Evidencia de la entrega 1 |
 | `docs/como-armar-el-pdf.md` | Orden de las capturas, diagrama, conclusiones y referencias APA |
@@ -101,7 +111,7 @@ Las respuestas a las preguntas de la guía están en [docs/respuestas-guia.md](d
 
 ## Primera entrega del módulo
 
-La entrega del 10 de noviembre pide dos contenedores comunicados y un PDF con capturas. `calculadora` guarda cada operación en `bitacora` y la vuelve a leer, usando el nombre del servicio dentro de `calculadora_red`. El PDF se sube en la plataforma, junto con el enlace de este repositorio. Jenkins, Travis CI y Codeship corresponden a las entregas siguientes.
+La entrega del 10 de noviembre pide dos contenedores comunicados y un PDF con capturas. `calculadora` guarda cada operación en `bitacora` y la vuelve a leer, usando el nombre del servicio dentro de `calculadora_red`. Jenkins quedó como gestor en la segunda entrega. La tercera entrega cierra la plataforma con Travis CI y Codeship sobre esos mismos contenedores.
 
 ## Repositorio
 

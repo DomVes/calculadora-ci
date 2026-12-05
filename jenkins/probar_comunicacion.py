@@ -4,7 +4,7 @@ import json
 import os
 import urllib.request
 
-URL = os.environ.get("CALCULADORA_URL", "http://host.docker.internal:5000/operar")
+URL = os.environ.get("CALCULADORA_URL", "http://127.0.0.1:5000/operar")
 
 
 def main() -> None:

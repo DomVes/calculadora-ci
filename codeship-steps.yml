@@ -1,0 +1,6 @@
+- name: pruebas_unitarias
+  service: pruebas
+  command: sh -c "pip install --quiet pytest && pytest"
+- name: comunicacion_contenedores
+  service: cliente
+  command: sh -c "sleep 12 && python jenkins/probar_comunicacion.py"

@@ -1,0 +1,38 @@
+# Codeship Pro: servicios equivalentes a docker-compose.yml.
+pruebas:
+  image: python:3.13.18-slim-bookworm
+  volumes:
+    - .:/app
+  working_dir: /app
+
+bitacora:
+  build:
+    image: bitacora:entrega1
+    context: .
+    dockerfile: servicios/bitacora/Dockerfile
+  environment:
+    DATOS_DIR: /datos
+    BITACORA_TOKEN: cambia-esta-clave
+
+calculadora:
+  build:
+    image: calculadora:entrega1
+    context: .
+    dockerfile: servicios/calculadora/Dockerfile
+  environment:
+    APP_ENV: pruebas
+    BITACORA_URL: http://bitacora:8080
+    BITACORA_TOKEN: cambia-esta-clave
+  depends_on:
+    - bitacora
+
+cliente:
+  image: python:3.13.18-slim-bookworm
+  volumes:
+    - .:/app
+  working_dir: /app
+  environment:
+    CALCULADORA_URL: http://calculadora:5000/operar
+  depends_on:
+    - calculadora
+    - bitacora
